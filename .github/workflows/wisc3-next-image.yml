@@ -4,6 +4,12 @@ on:
   push:
     branches: [main, dev]
   workflow_dispatch:
+    inputs:
+      no_cache:
+        description: Disable Docker layer cache
+        type: boolean
+        required: false
+        default: false
 
 permissions: { contents: read, packages: write }
 
@@ -34,7 +40,11 @@ jobs:
         echo "VERSION_SUFFIX=$VERSION_SUFFIX" >> $GITHUB_ENV
         echo "SHOULD_PUBLISH=$SHOULD_PUBLISH" >> $GITHUB_ENV
         echo "SHORT=$SHORT" >> $GITHUB_ENV
-        docker build -f server/Silvestre.Psychology.Wisc3.Server/Dockerfile \
+        BUILD_ARGS=()
+        if [ "${{ inputs.no_cache }}" = "true" ]; then
+          BUILD_ARGS+=(--no-cache)
+        fi
+        docker build "${BUILD_ARGS[@]}" -f server/Silvestre.Psychology.Wisc3.Server/Dockerfile \
           --label org.opencontainers.image.source=https://github.com/paletas/pshychology-tools \
           --label org.opencontainers.image.version=$VERSION \
           --tag "ghcr.io/paletas/pshychology-tools-wisc3:${VERSION}${VERSION_SUFFIX}" \
