@@ -20,7 +20,7 @@ RUN dotnet restore server/Silvestre.Psychology.Wisc3.Server/Silvestre.Psychology
 COPY server/Silvestre.Psychology.Wisc3.Server/ server/Silvestre.Psychology.Wisc3.Server/
 RUN dotnet publish server/Silvestre.Psychology.Wisc3.Server/Silvestre.Psychology.Wisc3.Server.csproj -c Release -o /out /p:UseAppHost=false --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 WORKDIR /app
 COPY --from=server /out .
 COPY --from=web /repo/web/dist ./spa
