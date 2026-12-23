@@ -15,6 +15,48 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  unit:
+    name: unit tests (wisc3 web)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: tools/global.json
+
+      # golden/scenarios.json is not committed: the oracle writes it, the golden tests need it
+      - name: Generate golden files
+        working-directory: tools
+        run: dotnet run --project Wisc3.Oracle -- golden --out Wisc3.Oracle/golden
+
+      - name: Run Vitest
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+
+  # The one required check: fails unless every job above succeeded (always() so it never stays pending or skipped).
+  pr-check:
+    needs: [unit, smoke, tag-guard, smoke-next]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All jobs succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
+
   smoke:
     name: build + smoke (webapp)
     runs-on: ubuntu-latest

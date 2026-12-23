@@ -1,62 +1,92 @@
-# Dependabot version updates once a week (Monday 06:00 Lisbon). PRs go to dev; minor/patch grouped per ecosystem.
-# Security fixes are raised by Dependabot separately and are not limited by this schedule.
+# Standard config: see docs/dependabot-and-pr-gates.md in the dev hub. PRs target the integration branch (dev).
 version: 2
 updates:
-  - package-ecosystem: nuget
-    directories: ["/src/*", "/server/*", "/tools/*"]
-    target-branch: dev
-    schedule:
-      interval: weekly
-      day: monday
-      time: "06:00"
-      timezone: Europe/Lisbon
-    open-pull-requests-limit: 5
-    groups:
-      nuget-minor-patch:
-        update-types: [minor, patch]
-
-  - package-ecosystem: npm
-    directories: ["/web", "/tests/e2e"]
-    target-branch: dev
-    schedule:
-      interval: weekly
-      day: monday
-      time: "06:00"
-      timezone: Europe/Lisbon
-    open-pull-requests-limit: 5
-    groups:
-      npm-minor-patch:
-        update-types: [minor, patch]
-
-  - package-ecosystem: dotnet-sdk
-    directories: ["/server", "/tools"]
-    target-branch: dev
-    schedule:
-      interval: weekly
-      day: monday
-      time: "06:00"
-      timezone: Europe/Lisbon
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: docker
-    directories: ["/src/Silvestre.Psychology.Tools.WebApp", "/server/Silvestre.Psychology.Wisc3.Server"]
-    target-branch: dev
-    schedule:
-      interval: weekly
-      day: monday
-      time: "06:00"
-      timezone: Europe/Lisbon
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: github-actions
-    directory: "/"
-    target-branch: dev
-    schedule:
-      interval: weekly
-      day: monday
-      time: "06:00"
-      timezone: Europe/Lisbon
-    open-pull-requests-limit: 5
-    groups:
-      actions:
-        patterns: ["*"]
+- package-ecosystem: nuget
+  directories:
+  - /src/*
+  - /server/*
+  - /tools/*
+  target-branch: dev
+  schedule:
+    interval: weekly
+    day: monday
+    time: '06:00'
+    timezone: Europe/Lisbon
+  open-pull-requests-limit: 5
+  groups:
+    nuget-minor-patch:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: npm
+  directories:
+  - /web
+  - /tests/e2e
+  target-branch: dev
+  schedule:
+    interval: weekly
+    day: monday
+    time: '06:00'
+    timezone: Europe/Lisbon
+  open-pull-requests-limit: 5
+  groups:
+    npm-minor-patch:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: dotnet-sdk
+  directories:
+  - /server
+  - /tools
+  target-branch: dev
+  schedule:
+    interval: weekly
+    day: monday
+    time: '06:00'
+    timezone: Europe/Lisbon
+  open-pull-requests-limit: 5
+  groups:
+    dotnet-sdk-minor-patch:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: docker
+  directories:
+  - /src/Silvestre.Psychology.Tools.WebApp
+  - /server/Silvestre.Psychology.Wisc3.Server
+  target-branch: dev
+  schedule:
+    interval: weekly
+    day: monday
+    time: '06:00'
+    timezone: Europe/Lisbon
+  open-pull-requests-limit: 5
+  groups:
+    docker-minor-patch:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: github-actions
+  directory: /
+  target-branch: dev
+  schedule:
+    interval: weekly
+    day: monday
+    time: '06:00'
+    timezone: Europe/Lisbon
+  open-pull-requests-limit: 5
+  groups:
+    github-actions-minor-patch:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
