@@ -6,7 +6,6 @@ updates:
   - /src/*
   - /server/*
   - /tools/*
-  target-branch: dev
   schedule:
     interval: weekly
     day: monday
@@ -24,7 +23,6 @@ updates:
   directories:
   - /web
   - /tests/e2e
-  target-branch: dev
   schedule:
     interval: weekly
     day: monday
@@ -42,7 +40,6 @@ updates:
   directories:
   - /server
   - /tools
-  target-branch: dev
   schedule:
     interval: weekly
     day: monday
@@ -60,7 +57,6 @@ updates:
   directories:
   - /src/Silvestre.Psychology.Tools.WebApp
   - /server/Silvestre.Psychology.Wisc3.Server
-  target-branch: dev
   schedule:
     interval: weekly
     day: monday
@@ -76,7 +72,6 @@ updates:
       - patch
 - package-ecosystem: github-actions
   directory: /
-  target-branch: dev
   schedule:
     interval: weekly
     day: monday
