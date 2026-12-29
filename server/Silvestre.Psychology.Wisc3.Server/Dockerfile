@@ -13,7 +13,7 @@ COPY server/Silvestre.Psychology.Wisc3.Server/*.csproj server/Silvestre.Psycholo
 RUN cd web && npm run build
 
 # server/global.json is NOT copied: its SDK pin is for local dev; the image uses sdk:10.0 like the old Dockerfile.
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS server
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS server
 WORKDIR /src
 COPY server/Silvestre.Psychology.Wisc3.Server/*.csproj server/Silvestre.Psychology.Wisc3.Server/
 RUN dotnet restore server/Silvestre.Psychology.Wisc3.Server/Silvestre.Psychology.Wisc3.Server.csproj
